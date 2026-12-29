@@ -8,7 +8,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 const DISC = window.DISCIPLINAS || [];
 const SUPABASE_URL='https://wjwyenpeljbdbcgafrcf.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqd3llbnBlbGpiZGJjZ2FmcmNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTUsImV4cCI6MjExMzk5MDQ1NX0.zqABQd6bszbSZw2jjz5vdcu6qLGr5LvoRMjjPu13w3s';
-const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+function getSupabaseClient(){ if(window.__sb) return window.__sb; if(window.supabase){ window.__sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return window.__sb; } return null; }
+const supabaseClient = getSupabaseClient();
 window.__supabaseClient = supabaseClient;
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
 let speedMul=1, scaleMul=1, baseColor='#38bdf8';
@@ -306,7 +307,7 @@ function showDisc(d){
   document.getElementById('ementa').textContent=d.ementa;
   makeScene(simType(d),d);
   document.querySelectorAll('.disc').forEach(el=>el.classList.toggle('active', el.dataset.slug===d.slug));
-  if(supabaseClient){ supabaseClient.from('biolab_progress').insert({discipline_slug:d.slug}); supabaseClient.from('biolab_interactions').insert({discipline_slug:d.slug,action:'view'}); }
+  const sc=getSupabaseClient(); if(sc){ sc.from('biolab_progress').insert({discipline_slug:d.slug}); sc.from('biolab_interactions').insert({discipline_slug:d.slug,action:'view'}); }
 }
 
 function buildCatalog(filter=''){
@@ -334,7 +335,7 @@ document.getElementById('speed').oninput=e=>{speedMul=parseFloat(e.target.value)
 document.getElementById('bloomstr').oninput=e=>{if(window._bloom)window._bloom.strength=parseFloat(e.target.value);};
 document.getElementById('scale').oninput=e=>{scaleMul=parseFloat(e.target.value); if(currentMeshes[1]) currentMeshes[1].scale.setScalar(scaleMul);};
 document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement) viewer.requestFullscreen(); else document.exitFullscreen();};
-document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; if(supabaseClient){ await supabaseClient.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await supabaseClient.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
+document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; const sc=getSupabaseClient(); if(sc){ await sc.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await sc.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
 
 init3D();
 buildCatalog();
