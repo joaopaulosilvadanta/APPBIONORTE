@@ -6,6 +6,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const DISC = window.DISCIPLINAS || [];
+const SUPABASE_URL='https://wjwyenpeljbdbcgafrcf.supabase.co';
+const SUPABASE_KEY='sb_publishable_t3gvtEVC-7j0kAKkXELc4A_QZ5mBfL_';
+const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
 let speedMul=1, scaleMul=1, baseColor='#38bdf8';
 const viewer = document.getElementById('viewer');
@@ -302,6 +305,7 @@ function showDisc(d){
   document.getElementById('ementa').textContent=d.ementa;
   makeScene(simType(d),d);
   document.querySelectorAll('.disc').forEach(el=>el.classList.toggle('active', el.dataset.slug===d.slug));
+  if(supabaseClient){ supabaseClient.from('biolab_progress').insert({discipline_slug:d.slug}); supabaseClient.from('biolab_interactions').insert({discipline_slug:d.slug,action:'view'}); }
 }
 
 function buildCatalog(filter=''){
@@ -329,7 +333,7 @@ document.getElementById('speed').oninput=e=>{speedMul=parseFloat(e.target.value)
 document.getElementById('bloomstr').oninput=e=>{if(window._bloom)window._bloom.strength=parseFloat(e.target.value);};
 document.getElementById('scale').oninput=e=>{scaleMul=parseFloat(e.target.value); if(currentMeshes[1]) currentMeshes[1].scale.setScalar(scaleMul);};
 document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement) viewer.requestFullscreen(); else document.exitFullscreen();};
-document.getElementById('fav').onclick=()=>{ if(!activeDisc) return; const favs=JSON.parse(localStorage.getItem('biolab_favs')||'[]'); if(!favs.includes(activeDisc.slug)) favs.push(activeDisc.slug); localStorage.setItem('biolab_favs',JSON.stringify(favs)); alert('Favoritado: '+activeDisc.disciplina);};
+document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; if(supabaseClient){ await supabaseClient.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await supabaseClient.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
 
 init3D();
 buildCatalog();
