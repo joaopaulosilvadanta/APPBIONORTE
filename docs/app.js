@@ -345,11 +345,12 @@ function showLab(name){
   makeScene('lab', {slug:name.toLowerCase().replace(/\\s+/g,'-')});
   document.querySelectorAll('.disc').forEach(el=>el.classList.remove('active'));
 }
+const LABS = ["Centro Universitário do Maranhão","Embrapa Acre","EMBRAPA Agrossilvipastoril - MT","EMBRAPA Amazônia Oriental - PA","Embrapa Rondônia","Fundação Oswaldo Cruz - RO","Instituto Evandro Chagas","Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso","Instituto Federal de Educação, Ciência e Tecnologia de Rondônia","Instituto Federal de Educação, Ciência e Tecnologia do Amapá","Instituto Federal de Educação, Ciência e Tecnologia do Maranhão","Instituto Federal do Acre","Instituto Nacional de Pesquisas da Amazônia","Instituto Tecnológico Vale - Desenvolvimento Sustentável","Museu Paraense Emilio Goeldi","Universidade do Estado de Mato Grosso","Universidade do Estado do Amapá","Universidade do Estado do Amazonas","Universidade Estadual da Região Tocantina do Maranhão","Universidade Estadual do Maranhão","Universidade Federal de Mato Grosso","Universidade Federal de Rondônia","Universidade Federal de Roraima","Universidade Federal do Acre","Universidade Federal do Amapá","Universidade Federal do Amazonas","Universidade Federal do Maranhão","Universidade Federal do Oeste do Pará","Universidade Federal do Pará","Universidade Federal do Sul e Sudeste do Pará","Universidade Federal do Tocantins","Universidade Federal Rural da Amazônia"];
 function buildLabsCatalog(){
   const cat=document.getElementById('catalog');
   const div=document.createElement('div'); div.className='area';
   const h=document.createElement('h3'); h.textContent='Laboratórios'; div.appendChild(h);
-  (window.LABS||[]).forEach(name=>{
+  LABS.forEach(name=>{
     const el=document.createElement('div'); el.className='disc';
     el.innerHTML=`🔬 ${name}`;
     el.onclick=()=>showLab(name);
@@ -360,7 +361,7 @@ function buildLabsCatalog(){
 init3D();
 buildCatalog();
 window.buildLabsCatalog = buildLabsCatalog;
-function tryBuildLabs(){ if(window.LABS && document.getElementById('catalog')){ buildLabsCatalog(); } else { setTimeout(tryBuildLabs, 300); } }
+function tryBuildLabs(){ if(document.getElementById('catalog')){ buildLabsCatalog(); } else { setTimeout(tryBuildLabs, 300); } }
 window.addEventListener('load', tryBuildLabs);
 tryBuildLabs();
 if(DISC.length) showDisc(DISC[0]);
