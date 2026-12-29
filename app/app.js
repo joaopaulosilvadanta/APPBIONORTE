@@ -18,7 +18,19 @@ function simType(d){
   if(/microb|microbi/.test(t)) return 'microbe';
   if(/florest|ecol|conserva|biodivers|amazô/.test(t)) return 'forest';
   if(/laborat|equipamento/.test(t)) return 'lab';
-  if(/quím|quimic/.test(t)) return 'molecule';
+  if(/bioinform/.test(t)) return 'bioinfo';
+  if(/cultivo.*animal/.test(t)) return 'cellanim';
+  if(/cultivo.*vegetal/.test(t)) return 'cellveg';
+  if(/farmacolog/.test(t)) return 'pharmaco';
+  if(/melhoramento/.test(t)) return 'improvement';
+  if(/métodos avançados de diagnóstico|diagnóstico/.test(t)) return 'diagnostic';
+  if(/purificaç/.test(t)) return 'purification';
+  if(/quimica biorg|bioorgânica/.test(t)) return 'bioorg';
+  if(/química de produtos naturais|produtos naturais/.test(t)) return 'naturalprod';
+  if(/micologia/.test(t)) return 'mycology';
+  if(/estatística/.test(t)) return 'stats';
+  if(/caracterização de biomol/.test(t)) return 'biomol';
+  if(/engenharia genética/.test(t)) return 'geneng';
   return 'default';
 }
 
@@ -98,6 +110,82 @@ function makeScene(type,d){
     const cyl=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,5,40),new THREE.MeshPhysicalMaterial({color:palette[0],transparent:true,opacity:0.35,transmission:0.7,thickness:1.5,roughness:0.1,clearcoat:1}));
     group.add(cyl);
     for(let i=0;i<100;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,12),mat(palette[2],{emissive:0x0a3322,emissiveIntensity:0.4}));b.position.set((R()-0.5)*3,(R()-0.5)*4,(R()-0.5)*3);group.add(b);}
+  } else if(type==='bioinfo'){
+    // DNA sequence bars + data grid
+    for(let i=0;i<40;i++){
+      const h=0.5+R()*2; const b=new THREE.Mesh(new THREE.BoxGeometry(0.3,h,0.3),mat(palette[i%3],{emissive:palette[i%3],emissiveIntensity:0.2}));
+      b.position.set((i-20)*0.4,h/2,0); group.add(b);
+    }
+    for(let i=0;i<200;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(0.05,6,6),mat(0x22d3ee));p.position.set((R()-0.5)*16,(R()-0.5)*6,(R()-0.5)*4-2);group.add(p);}
+  } else if(type==='cellanim'){
+    const base=new THREE.Mesh(new THREE.SphereGeometry(2.2,48,48),new THREE.MeshPhysicalMaterial({color:0xfca5a5,transparent:true,opacity:0.3,transmission:0.5}));
+    group.add(base);
+    for(let i=0;i<30;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(0.25+R()*0.2,16,16),mat(palette[0]));c.position.set((R()-0.5)*3,(R()-0.5)*3,(R()-0.5)*3);group.add(c);}
+  } else if(type==='cellveg'){
+    // plant cell with chloroplasts
+    const wall=new THREE.Mesh(new THREE.BoxGeometry(4,2.5,3),new THREE.MeshPhysicalMaterial({color:0x86efac,transparent:true,opacity:0.25,transmission:0.4}));
+    group.add(wall);
+    for(let i=0;i<12;i++){const ch=new THREE.Mesh(new THREE.SphereGeometry(0.25,12,12),mat(0x22c55e,{emissive:0x0a3322,emissiveIntensity:0.4}));ch.position.set((R()-0.5)*3,(R()-0.5)*2,(R()-0.5)*2.5);group.add(ch);}
+    const vac=new THREE.Mesh(new THREE.SphereGeometry(1.0,24,24),new THREE.MeshPhysicalMaterial({color:0x93c5fd,transparent:true,opacity:0.3,transmission:0.6})); group.add(vac);
+  } else if(type==='pharmaco'){
+    // pill/capsule molecules
+    for(let i=0;i<15;i++){
+      const cap=new THREE.Mesh(new THREE.CapsuleGeometry(0.4,1.2,8,16),mat(palette[i%2],{roughness:0.2,clearcoat:1}));
+      cap.position.set((R()-0.5)*8,(R()-0.5)*4,(R()-0.5)*8); cap.rotation.set(R()*Math.PI,R()*Math.PI,0); group.add(cap);
+    }
+  } else if(type==='improvement'){
+    // chromosome pairs
+    for(let i=0;i<12;i++){
+      const c=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.12,12,32),mat(palette[0],{emissive:palette[0],emissiveIntensity:0.2}));
+      c.position.set((i-6)*1.2,0,0); c.rotation.x=R()*Math.PI; group.add(c);
+    }
+  } else if(type==='diagnostic'){
+    // test tubes with results
+    for(let i=0;i<8;i++){
+      const t=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,1.6,16),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.4,transmission:0.8}));
+      t.position.set(-3.5+i*1,0.8,0); group.add(t);
+      const liq=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.9,16),mat(palette[i%3],{transparent:true,opacity:0.85})); liq.position.set(-3.5+i*1,0.5,0); group.add(liq);
+    }
+  } else if(type==='purification'){
+    // column chromatography
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,5,32),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.35,transmission:0.7}));
+    group.add(col);
+    for(let i=0;i<60;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),mat(palette[i%3]));b.position.set((R()-0.5)*1.2,(R()-0.5)*4,(R()-0.5)*1.2);group.add(b);}
+  } else if(type==='bioorg'){
+    // organic molecule chains
+    for(let i=0;i<5;i++){
+      const pts=[]; for(let j=0;j<20;j++) pts.push(new THREE.Vector3(j*0.4,Math.sin(j*0.5+i)*0.8,Math.cos(j*0.5+i)*0.8));
+      const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,0.12,12,false);
+      const m=new THREE.Mesh(geo,mat(palette[i%3],{roughness:0.3})); group.add(m);
+    }
+  } else if(type==='naturalprod'){
+    // plant leaves + molecules
+    for(let i=0;i<20;i++){
+      const leaf=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.6),mat(0x22c55e,{side:THREE.DoubleSide,transparent:true,opacity:0.85}));
+      leaf.position.set((R()-0.5)*8, (R()-0.5)*4, (R()-0.5)*8); leaf.rotation.set(R()*Math.PI,R()*Math.PI,0); group.add(leaf);
+    }
+    for(let i=0;i<30;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,12),mat(palette[1]));s.position.set((R()-0.5)*8,(R()-0.5)*4,(R()-0.5)*8);group.add(s);}
+  } else if(type==='mycology'){
+    // mushroom-like structures
+    for(let i=0;i<18;i++){
+      const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.15,1.2,12),mat(0xd6d3d1,{roughness:0.9})); const x=(R()-0.5)*12,z=(R()-0.5)*12; stem.position.set(x,0.6,z); group.add(stem);
+      const cap=new THREE.Mesh(new THREE.SphereGeometry(0.7,16,16,0,Math.PI*2,0,Math.PI/2),mat(new THREE.Color().setHSL(0.05+R()*0.1,0.7,0.45),{roughness:0.7})); cap.position.set(x,1.2,z); group.add(cap);
+    }
+  } else if(type==='stats'){
+    // 3D bar chart
+    for(let i=0;i<12;i++){
+      const h=0.5+R()*3; const b=new THREE.Mesh(new THREE.BoxGeometry(0.6,h,0.6),mat(palette[i%3],{metalness:0.3}));
+      b.position.set((i-6)*1.1,h/2,0); group.add(b);
+    }
+  } else if(type==='biomol'){
+    // protein ribbon
+    const pts=[]; for(let i=0;i<40;i++) pts.push(new THREE.Vector3(Math.cos(i*0.4)*2,i*0.2,Math.sin(i*0.4)*2));
+    const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,0.25,16,false);
+    const m=new THREE.Mesh(geo,mat(palette[0],{roughness:0.3,transmission:0.2})); group.add(m);
+  } else if(type==='geneng'){
+    // CRISPR-like: DNA + scissors
+    for(let s=0;s<2;s++){const pts=[];for(let i=0;i<80;i++){const a=i*0.3+s*Math.PI;pts.push(new THREE.Vector3(Math.cos(a)*2,i*0.1,Math.sin(a)*2));}const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,0.12,12,false);group.add(new THREE.Mesh(geo,mat(s?0x22c55e:0x38bdf8)));}
+    const sc=new THREE.Mesh(new THREE.BoxGeometry(0.1,2,0.6),mat(0xef4444,{metalness:0.8})); sc.position.set(2.5,4,0); sc.rotation.z=0.4; group.add(sc);
   } else {
     const geo=new THREE.BufferGeometry(); const pos=new Float32Array(3000*3);
     for(let i=0;i<3000;i++){pos[i*3]=(R()-0.5)*14;pos[i*3+1]=(R()-0.5)*14;pos[i*3+2]=(R()-0.5)*14;}
