@@ -338,6 +338,26 @@ document.getElementById('scale').oninput=e=>{scaleMul=parseFloat(e.target.value)
 document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement) viewer.requestFullscreen(); else document.exitFullscreen();};
 document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; if(window.supabase){ if(!window.__sb) window.__sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); const sc=window.__sb; await sc.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await sc.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
 
+function showLab(name){
+  document.getElementById('title').textContent=name;
+  document.getElementById('meta').textContent='Laboratório BIONORTE';
+  document.getElementById('ementa').textContent='Laboratório de pesquisa. Equipamentos: microscópio, centrífuga, espectrômetro, incubadora. Uso: seguir protocolos de segurança, calibrar equipamentos, registrar resultados.';
+  makeScene('lab', {slug:name.toLowerCase().replace(/\\s+/g,'-')});
+  document.querySelectorAll('.disc').forEach(el=>el.classList.remove('active'));
+}
+function buildLabsCatalog(){
+  const cat=document.getElementById('catalog');
+  const div=document.createElement('div'); div.className='area';
+  const h=document.createElement('h3'); h.textContent='Laboratórios'; div.appendChild(h);
+  (window.LABS||[]).forEach(name=>{
+    const el=document.createElement('div'); el.className='disc';
+    el.innerHTML=`🔬 ${name}`;
+    el.onclick=()=>showLab(name);
+    div.appendChild(el);
+  });
+  cat.appendChild(div);
+}
 init3D();
 buildCatalog();
+buildLabsCatalog();
 if(DISC.length) showDisc(DISC[0]);
