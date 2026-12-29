@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BIOLAB — Plataforma BIONORTE</title>
+<link rel="stylesheet" href="styles.css"/>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">BIOLAB <span class="sub">Plataforma de Simulações 3D — BIONORTE</span></div>
+  <div class="search"><input id="search" placeholder="Buscar disciplina..."/></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div id="catalog"></div>
+  </aside>
+  <main class="main">
+    <div id="info">
+      <h1 id="title">Selecione uma disciplina</h1>
+      <p id="meta"></p>
+      <p id="ementa"></p>
+    </div>
+    <div id="viewer"></div>
+    <div class="controls">
+      <button id="reset">Resetar câmera</button>
+      <button id="auto">Auto-rotação</button>
+    </div>
+  </main>
+</div>
+<script src="disciplinas.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

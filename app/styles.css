@@ -1,0 +1,19 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e6edf3;height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#111a2e;border-bottom:1px solid #1f2a44}
+.brand{font-weight:700;font-size:18px}.brand .sub{font-weight:400;font-size:12px;color:#9aa4b2;margin-left:8px}
+.search input{padding:8px 12px;border-radius:8px;border:1px solid #1f2a44;background:#0b1220;color:#e6edf3;width:260px}
+.layout{display:flex;flex:1;overflow:hidden}
+.sidebar{width:320px;overflow:auto;padding:12px;background:#0f172a;border-right:1px solid #1f2a44}
+.main{flex:1;display:flex;flex-direction:column;padding:16px;gap:12px}
+#info h1{font-size:20px;margin-bottom:4px}
+#info p{color:#9aa4b2;font-size:13px;margin-bottom:6px;line-height:1.5}
+#viewer{flex:1;background:#050a14;border-radius:12px;border:1px solid #1f2a44;position:relative;overflow:hidden}
+.controls{display:flex;gap:8px}
+.controls button{padding:8px 14px;border-radius:8px;border:1px solid #1f2a44;background:#111a2e;color:#e6edf3;cursor:pointer}
+.area{margin-bottom:16px}
+.area h3{font-size:13px;text-transform:uppercase;color:#7dd3fc;margin:8px 0 6px;letter-spacing:1px}
+.disc{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;margin-bottom:4px;background:#111a2e;border:1px solid transparent}
+.disc:hover{border-color:#38bdf8}
+.disc.active{background:#1e3a5f;border-color:#38bdf8}
+.disc .code{font-size:10px;color:#9aa4b2;margin-right:6px}
