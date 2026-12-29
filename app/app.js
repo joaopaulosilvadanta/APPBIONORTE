@@ -359,5 +359,7 @@ function buildLabsCatalog(){
 }
 init3D();
 buildCatalog();
-setTimeout(()=>{ if(window.LABS){ buildLabsCatalog(); } else { setTimeout(()=>{ if(window.LABS) buildLabsCatalog(); }, 500); } }, 500);
+window.buildLabsCatalog = buildLabsCatalog;
+function tryBuildLabs(){ if(window.LABS && document.getElementById('catalog')){ buildLabsCatalog(); } else { setTimeout(tryBuildLabs, 300); } }
+tryBuildLabs();
 if(DISC.length) showDisc(DISC[0]);
