@@ -16,6 +16,21 @@ function simType(d){
   if(/bioprocess|bioproc/.test(t)) return 'bioproc';
   if(/enzim/.test(t)) return 'enzyme';
   if(/microb|microbi/.test(t)) return 'microbe';
+  if(/bases ecológicas/.test(t)) return 'ecobases';
+  if(/biodiversidade microbiana|microbiana/.test(t)) return 'microbiodiv';
+  if(/biologia da conservaç/.test(t)) return 'conservbio';
+  if(/controle biológico/.test(t)) return 'biocontrol';
+  if(/etnobotânica/.test(t)) return 'ethnobot';
+  if(/genética da conservaç/.test(t)) return 'genconserv';
+  if(/inventário/.test(t)) return 'inventory';
+  if(/manejo de recursos/.test(t)) return 'resources';
+  if(/métodos moleculares de análise/.test(t)) return 'molmethods';
+  if(/recuperação de áreas/.test(t)) return 'restoration';
+  if(/sistemas agroflorestais/.test(t)) return 'agroforest';
+  if(/sistemática e taxonomia/.test(t)) return 'taxonomy';
+  if(/biodiversidade vegetal/.test(t)) return 'plantbiodiv';
+  if(/educação ambiental/.test(t)) return 'enviroedu';
+  if(/geoinformação|representação gráfica/.test(t)) return 'geoinfo';
   if(/florest|ecol|conserva|biodivers|amazô/.test(t)) return 'forest';
   if(/laborat|equipamento/.test(t)) return 'lab';
   if(/bioinform/.test(t)) return 'bioinfo';
@@ -186,6 +201,39 @@ function makeScene(type,d){
     // CRISPR-like: DNA + scissors
     for(let s=0;s<2;s++){const pts=[];for(let i=0;i<80;i++){const a=i*0.3+s*Math.PI;pts.push(new THREE.Vector3(Math.cos(a)*2,i*0.1,Math.sin(a)*2));}const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,0.12,12,false);group.add(new THREE.Mesh(geo,mat(s?0x22c55e:0x38bdf8)));}
     const sc=new THREE.Mesh(new THREE.BoxGeometry(0.1,2,0.6),mat(0xef4444,{metalness:0.8})); sc.position.set(2.5,4,0); sc.rotation.z=0.4; group.add(sc);
+  } else if(type==='ecobases'){
+    for(let i=0;i<5;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1+i*0.6,0.08,12,48),mat(palette[i%3]));ring.rotation.x=Math.PI/2;ring.position.y=i*0.3;group.add(ring);}
+  } else if(type==='microbiodiv'){
+    for(let i=0;i<40;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.2+R()*0.3,12,12),mat(palette[i%3],{emissive:palette[i%3],emissiveIntensity:0.3}));s.position.set((R()-0.5)*8,(R()-0.5)*8,(R()-0.5)*8);group.add(s);}
+  } else if(type==='conservbio'){
+    const earth=new THREE.Mesh(new THREE.SphereGeometry(2.5,48,48),mat(0x3b82f6,{roughness:0.6}));group.add(earth);
+    for(let i=0;i<15;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(0.15,10,10),mat(0x22c55e));a.position.set((R()-0.5)*5,(R()-0.5)*5,(R()-0.5)*5);group.add(a);}
+  } else if(type==='biocontrol'){
+    for(let i=0;i<25;i++){const bug=new THREE.Mesh(new THREE.SphereGeometry(0.3,12,12),mat(0xef4444));bug.position.set((R()-0.5)*10,(R()-0.5)*4,(R()-0.5)*10);group.add(bug);}
+    for(let i=0;i<15;i++){const pred=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.8,8),mat(0x22c55e));pred.position.set((R()-0.5)*10,(R()-0.5)*4,(R()-0.5)*10);group.add(pred);}
+  } else if(type==='ethnobot'){
+    for(let i=0;i<20;i++){const leaf=new THREE.Mesh(new THREE.PlaneGeometry(1.4,0.7),mat(0x22c55e,{side:THREE.DoubleSide,transparent:true,opacity:0.85}));leaf.position.set((R()-0.5)*9,(R()-0.5)*5,(R()-0.5)*9);leaf.rotation.set(R()*Math.PI,R()*Math.PI,0);group.add(leaf);}
+  } else if(type==='genconserv'){
+    for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.08,10,24),mat(palette[i%2]));c.position.set((i-5)*1.3,0,0);c.rotation.x=R()*Math.PI;group.add(c);}
+  } else if(type==='inventory'){
+    for(let i=0;i<60;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(0.1,8,8),mat(palette[i%3]));p.position.set((R()-0.5)*12,(R()-0.5)*6,(R()-0.5)*12);group.add(p);}
+  } else if(type==='resources'){
+    const terrain=new THREE.Mesh(new THREE.PlaneGeometry(20,20,20,20),new THREE.MeshStandardMaterial({color:0x16a34a,wireframe:true}));terrain.rotation.x=-Math.PI/2;group.add(terrain);
+  } else if(type==='molmethods'){
+    for(let i=0;i<5;i++){const helix=new THREE.Mesh(new THREE.TorusKnotGeometry(0.8,0.15,64,12),mat(palette[i%3]));helix.position.set((i-2)*2.5,0,0);group.add(helix);}
+  } else if(type==='restoration'){
+    for(let i=0;i<30;i++){const t=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.12,1+R()*2,8),mat(0x8b5a2b));const x=(R()-0.5)*14,z=(R()-0.5)*14;t.position.set(x,t.scale.y/2+0.5,z);group.add(t);const crown=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,10),mat(0x22c55e));crown.position.set(x,2,z);group.add(crown);}
+  } else if(type==='agroforest'){
+    for(let i=0;i<12;i++){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.15,3,8),mat(0x78350f));const x=(i-6)*1.5,z=(i%2?1:-1)*2;trunk.position.set(x,1.5,z);group.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1,12,12),mat(0x16a34a));crown.position.set(x,3.5,z);group.add(crown);}
+  } else if(type==='taxonomy'){
+    for(let i=0;i<8;i++){const box=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.8,0.8),mat(palette[i%3]));box.position.set((i-4)*1.6,0.9,0);group.add(box);}
+  } else if(type==='plantbiodiv'){
+    for(let i=0;i<25;i++){const p=new THREE.Mesh(new THREE.ConeGeometry(0.4,1.5,8),mat(0x16a34a));p.position.set((R()-0.5)*12,0.75,(R()-0.5)*12);group.add(p);}
+  } else if(type==='enviroedu'){
+    const globe=new THREE.Mesh(new THREE.SphereGeometry(2,48,48),mat(0x3b82f6));group.add(globe);for(let i=0;i<20;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),mat(0x22c55e));d.position.set((R()-0.5)*4,(R()-0.5)*4,(R()-0.5)*4);group.add(d);}
+  } else if(type==='geoinfo'){
+    const grid=new THREE.Mesh(new THREE.PlaneGeometry(16,16,16,16),new THREE.MeshStandardMaterial({color:0x3b82f6,wireframe:true}));grid.rotation.x=-Math.PI/2;group.add(grid);
+    for(let i=0;i<10;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(0.4,1+R()*2,0.4),mat(0xf59e0b));bar.position.set((R()-0.5)*12,0.5,(R()-0.5)*12);group.add(bar);}
   } else {
     const geo=new THREE.BufferGeometry(); const pos=new Float32Array(3000*3);
     for(let i=0;i<3000;i++){pos[i*3]=(R()-0.5)*14;pos[i*3+1]=(R()-0.5)*14;pos[i*3+2]=(R()-0.5)*14;}
