@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BIOLAB — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#020617;color:#e2e8f0;padding:24px}
+h1{margin-bottom:24px;background:linear-gradient(90deg,#38bdf8,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:#0f172a;border:1px solid rgba(56,189,248,0.2);border-radius:12px;padding:20px;margin-bottom:16px}
+.stat{font-size:32px;font-weight:700;color:#38bdf8}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;border-bottom:1px solid #1e293b;text-align:left;font-size:13px}
+th{color:#94a3b8;text-transform:uppercase;font-size:11px}
+.btn{padding:8px 16px;border-radius:8px;border:1px solid #38bdf8;background:#0f172a;color:#e2e8f0;cursor:pointer;margin:4px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<h1>BIOLAB — Painel Administrativo</h1>
+<div class="card">
+  <h3>Estatísticas</h3>
+  <div id="stats"></div>
+</div>
+<div class="card">
+  <h3>Progresso por disciplina</h3>
+  <table id="prog"><thead><tr><th>Disciplina</th><th>Views</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="card">
+  <h3>Interações recentes</h3>
+  <table id="ints"><thead><tr><th>Disciplina</th><th>Ação</th><th>Data</th></tr></thead><tbody></tbody></table>
+</div>
+<a class="btn" href="index.html">Voltar</a>
+<script>
+const sb=window.supabase.createClient('https://wjwyenpeljbdbcgafrcf.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqd3llbnBlbGpiZGJjZ2FmcmNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTUsImV4cCI6MjExMzk5MDQ1NX0.zqABQd6bszbSZw2jjz5vdcu6qLGr5LvoRMjjPu13w3s');
+async function load(){
+  const {data:prog}=await sb.from('biolab_progress').select('discipline_slug');
+  const {data:ints}=await sb.from('biolab_interactions').select('*').order('created_at',{ascending:false}).limit(50);
+  const {data:favs}=await sb.from('biolab_favorites').select('discipline_slug');
+  const counts={};
+  (prog||[]).forEach(p=>{counts[p.discipline_slug]=(counts[p.discipline_slug]||0)+1;});
+  document.getElementById('stats').innerHTML=`<div class="stat">${prog?.length||0}</div><div style="color:#94a3b8;font-size:12px">visualizações totais</div><div class="stat" style="margin-top:8px">${favs?.length||0}</div><div style="color:#94a3b8;font-size:12px">favoritos</div>`;
+  const tbody=document.querySelector('#prog tbody');
+  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${k}</td><td>${v}</td>`;tbody.appendChild(tr);});
+  const itbody=document.querySelector('#ints tbody');
+  (ints||[]).forEach(i=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${i.discipline_slug||'-'}</td><td>${i.action}</td><td>${new Date(i.created_at).toLocaleString()}</td>`;itbody.appendChild(tr);});
+}
+load();
+</script>
+</body>
+</html>
