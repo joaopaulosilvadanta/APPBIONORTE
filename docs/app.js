@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const DISC = window.DISCIPLINAS || [];
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
@@ -268,6 +272,10 @@ function init3D(){
   pmrem=new THREE.PMREMGenerator(renderer); envMap=pmrem.fromScene(new RoomEnvironment(),0.04).texture; scene.environment=envMap;
   const sun=new THREE.DirectionalLight(0xffffff,2.4); sun.position.set(8,14,6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
   scene.add(new THREE.AmbientLight(0x334466,0.7)); const rim=new THREE.DirectionalLight(0x38bdf8,0.9); rim.position.set(-8,4,-6); scene.add(rim);
+  const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=0.08; controls.autoRotate=false; window._controls=controls;
+  const composer=new EffectComposer(renderer); window._composer=composer;
+  composer.addPass(new RenderPass(scene,camera));
+  const bloom=new UnrealBloomPass(new THREE.Vector2(viewer.clientWidth,viewer.clientHeight),0.9,0.4,0.2); window._bloom=bloom; composer.addPass(bloom);
   const animate=()=>{
     animId=requestAnimationFrame(animate);
     const dt=clock.getDelta(); const t=clock.getElapsedTime();
@@ -276,13 +284,14 @@ function init3D(){
       if(a.kind==='pulse') a.obj.scale.setScalar(1+Math.sin(t*2)*0.06);
       if(a.kind==='points') a.obj.rotation.y += 0.05*dt;
     });
-    renderer.render(scene,camera);
+    controls.update();
+    composer.render();
   };
   animate();
-  window.addEventListener('resize',()=>{if(!renderer)return;camera.aspect=viewer.clientWidth/viewer.clientHeight;camera.updateProjectionMatrix();renderer.setSize(viewer.clientWidth,viewer.clientHeight);});
+  window.addEventListener('resize',()=>{if(!renderer)return;camera.aspect=viewer.clientWidth/viewer.clientHeight;camera.updateProjectionMatrix();renderer.setSize(viewer.clientWidth,viewer.clientHeight);if(window._composer)window._composer.setSize(viewer.clientWidth,viewer.clientHeight);});
 }
 
-function resetCam(){camera.position.set(8,7,8); camera.lookAt(0,0,0);}
+function resetCam(){camera.position.set(8,7,8); camera.lookAt(0,0,0); if(window._controls){window._controls.reset();}}
 
 let activeDisc=null;
 function showDisc(d){
@@ -314,6 +323,7 @@ function buildCatalog(filter=''){
 document.getElementById('search').addEventListener('input',e=>buildCatalog(e.target.value.toLowerCase()));
 document.getElementById('reset').onclick=resetCam;
 document.getElementById('auto').onclick=()=>{autoRot=!autoRot;};
+document.getElementById('bloom').onclick=()=>{if(window._bloom){window._bloom.enabled=!window._bloom.enabled;}};
 
 init3D();
 buildCatalog();

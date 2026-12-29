@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>BIOLAB — Plataforma BIONORTE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"/>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -11,7 +13,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">BIOLAB <span class="sub">Plataforma de Simulações 3D — BIONORTE</span></div>
+  <div class="brand">🧬 BIOLAB <span class="sub">Simulações 3D — BIONORTE</span></div>
   <div class="search"><input id="search" placeholder="Buscar disciplina..."/></div>
 </header>
 <div class="layout">
@@ -19,15 +21,16 @@
     <div id="catalog"></div>
   </aside>
   <main class="main">
-    <div id="info">
+    <div class="info-card">
       <h1 id="title">Selecione uma disciplina</h1>
-      <p id="meta"></p>
+      <div id="meta" class="meta"></div>
       <p id="ementa"></p>
     </div>
     <div id="viewer"></div>
     <div class="controls">
-      <button id="reset">Resetar câmera</button>
-      <button id="auto">Auto-rotação</button>
+      <button id="reset">🎯 Resetar câmera</button>
+      <button id="auto">🔄 Auto-rotação</button>
+      <button id="bloom">✨ Bloom</button>
     </div>
   </main>
 </div>
