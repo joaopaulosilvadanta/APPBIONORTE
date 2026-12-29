@@ -308,7 +308,7 @@ function showDisc(d){
   document.getElementById('ementa').textContent=d.ementa;
   makeScene(simType(d),d);
   document.querySelectorAll('.disc').forEach(el=>el.classList.toggle('active', el.dataset.slug===d.slug));
-  const sc=getSupabaseClient(); if(sc){ sc.from('biolab_progress').insert({discipline_slug:d.slug}); sc.from('biolab_interactions').insert({discipline_slug:d.slug,action:'view'}); }
+  if(window.supabase){ const sc=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); sc.from('biolab_progress').insert({discipline_slug:d.slug}); sc.from('biolab_interactions').insert({discipline_slug:d.slug,action:'view'}); }
 }
 
 function buildCatalog(filter=''){
@@ -336,7 +336,7 @@ document.getElementById('speed').oninput=e=>{speedMul=parseFloat(e.target.value)
 document.getElementById('bloomstr').oninput=e=>{if(window._bloom)window._bloom.strength=parseFloat(e.target.value);};
 document.getElementById('scale').oninput=e=>{scaleMul=parseFloat(e.target.value); if(currentMeshes[1]) currentMeshes[1].scale.setScalar(scaleMul);};
 document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement) viewer.requestFullscreen(); else document.exitFullscreen();};
-document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; const sc=getSupabaseClient(); if(sc){ await sc.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await sc.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
+document.getElementById('fav').onclick=async()=>{ if(!activeDisc) return; if(window.supabase){ const sc=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); await sc.from('biolab_favorites').insert({discipline_slug:activeDisc.slug}); await sc.from('biolab_interactions').insert({discipline_slug:activeDisc.slug,action:'favorite'}); } alert('Favoritado: '+activeDisc.disciplina);};
 
 init3D();
 buildCatalog();
