@@ -7,7 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 const DISC = window.DISCIPLINAS || [];
 const SUPABASE_URL='https://wjwyenpeljbdbcgafrcf.supabase.co';
-const SUPABASE_KEY='sb_publishable_t3gvtEVC-7j0kAKkXELc4A_QZ5mBfL_';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqd3llbnBlbGpiZGJjZ2FmcmNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTUsImV4cCI6MjExMzk5MDQ1NX0.zqABQd6bszbSZw2jjz5vdcu6qLGr5LvoRMjjPu13w3s';
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
 let speedMul=1, scaleMul=1, baseColor='#38bdf8';
