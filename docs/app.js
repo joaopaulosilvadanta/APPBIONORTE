@@ -359,5 +359,5 @@ function buildLabsCatalog(){
 }
 init3D();
 buildCatalog();
-buildLabsCatalog();
+setTimeout(()=>{ buildLabsCatalog(); }, 100);
 if(DISC.length) showDisc(DISC[0]);
