@@ -8,7 +8,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 const DISC = window.DISCIPLINAS || [];
 const SUPABASE_URL='https://wjwyenpeljbdbcgafrcf.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqd3llbnBlbGpiZGJjZ2FmcmNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTUsImV4cCI6MjExMzk5MDQ1NX0.zqABQd6bszbSZw2jjz5vdcu6qLGr5LvoRMjjPu13w3s';
-function getSupabaseClient(){ if(window.__sb) return window.__sb; if(window.supabase){ window.__sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return window.__sb; } return null; }
+function getSupabaseClient(){ if(window.__sb) return window.__sb; if(window.supabase){ window.__sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); window.__supabaseClient = window.__sb; return window.__sb; } return null; }
+window.getSupabaseClient = getSupabaseClient;
 const supabaseClient = getSupabaseClient();
 window.__supabaseClient = supabaseClient;
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
