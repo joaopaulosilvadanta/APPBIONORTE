@@ -361,5 +361,6 @@ init3D();
 buildCatalog();
 window.buildLabsCatalog = buildLabsCatalog;
 function tryBuildLabs(){ if(window.LABS && document.getElementById('catalog')){ buildLabsCatalog(); } else { setTimeout(tryBuildLabs, 300); } }
+window.addEventListener('load', tryBuildLabs);
 tryBuildLabs();
 if(DISC.length) showDisc(DISC[0]);
