@@ -32,6 +32,10 @@ function simType(d){
   if(/educação ambiental/.test(t)) return 'enviroedu';
   if(/geoinformação|representação gráfica/.test(t)) return 'geoinfo';
   if(/florest|ecol|conserva|biodivers|amazô/.test(t)) return 'forest';
+  if(/biodiversidade amazônica/.test(t)) return 'amazondisc';
+  if(/bionegócios/.test(t)) return 'biobiz';
+  if(/prospecção/.test(t)) return 'prospection';
+  if(/laboratório de apoio/.test(t)) return 'labsupport';
   if(/laborat|equipamento/.test(t)) return 'lab';
   if(/bioinform/.test(t)) return 'bioinfo';
   if(/cultivo.*animal/.test(t)) return 'cellanim';
@@ -234,6 +238,18 @@ function makeScene(type,d){
   } else if(type==='geoinfo'){
     const grid=new THREE.Mesh(new THREE.PlaneGeometry(16,16,16,16),new THREE.MeshStandardMaterial({color:0x3b82f6,wireframe:true}));grid.rotation.x=-Math.PI/2;group.add(grid);
     for(let i=0;i<10;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(0.4,1+R()*2,0.4),mat(0xf59e0b));bar.position.set((R()-0.5)*12,0.5,(R()-0.5)*12);group.add(bar);}
+  } else if(type==='amazondisc'){
+    for(let i=0;i<40;i++){const t=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.15,2+R()*3,8),mat(0x6b4226));const x=(R()-0.5)*16,z=(R()-0.5)*16;t.position.set(x,t.scale.y, z);group.add(t);const c=new THREE.Mesh(new THREE.SphereGeometry(0.8+R()*0.8,12,12),mat(0x22c55e));c.position.set(x,3,z);group.add(c);}
+    const river=new THREE.Mesh(new THREE.PlaneGeometry(20,4),new THREE.MeshStandardMaterial({color:0x3b82f6,transparent:true,opacity:0.6}));river.rotation.x=-Math.PI/2;river.position.y=0.01;group.add(river);
+  } else if(type==='biobiz'){
+    for(let i=0;i<6;i++){const bar=new THREE.Mesh(new THREE.BoxGeometry(0.8,1+R()*3,0.8),mat(palette[i%3],{metalness:0.4}));bar.position.set((i-3)*1.6,0.5,0);group.add(bar);}
+    for(let i=0;i<20;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,8),mat(0xfbbf24));p.position.set((R()-0.5)*10,(R()-0.5)*4,(R()-0.5)*6);group.add(p);}
+  } else if(type==='prospection'){
+    for(let i=0;i<15;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(0.4+R()*0.6,0),mat(0x78716c));rock.position.set((R()-0.5)*10,(R()-0.5)*4,(R()-0.5)*10);group.add(rock);}
+    for(let i=0;i<20;i++){const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.25,0),mat(palette[i%3],{metalness:0.9,roughness:0.1,clearcoat:1}));gem.position.set((R()-0.5)*10,(R()-0.5)*4,(R()-0.5)*10);group.add(gem);}
+  } else if(type==='labsupport'){
+    const bench=new THREE.Mesh(new THREE.BoxGeometry(10,0.5,4),mat(0x94a3b8,{roughness:0.4,metalness:0.3}));bench.position.y=0.25;group.add(bench);
+    for(let i=0;i<6;i++){const eq=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1.2),mat(palette[i%3],{metalness:0.5}));eq.position.set(-4+i*1.6,1.1,0);group.add(eq);}
   } else {
     const geo=new THREE.BufferGeometry(); const pos=new Float32Array(3000*3);
     for(let i=0;i<3000;i++){pos[i*3]=(R()-0.5)*14;pos[i*3+1]=(R()-0.5)*14;pos[i*3+2]=(R()-0.5)*14;}
