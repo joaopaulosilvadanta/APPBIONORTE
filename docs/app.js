@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 const DISC = window.DISCIPLINAS || [];
 let scene, camera, renderer, pmrem, envMap, animId, autoRot=false, currentMeshes=[], animatables=[], clock=new THREE.Clock();
+let speedMul=1, scaleMul=1, baseColor='#38bdf8';
 const viewer = document.getElementById('viewer');
 
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
@@ -67,7 +68,7 @@ function makeScene(type,d){
   const seed=hash(d.slug); const R=rng(seed);
   const palette=[new THREE.Color().setHSL(R(),0.7,0.5),new THREE.Color().setHSL(R(),0.6,0.45),new THREE.Color().setHSL(R(),0.8,0.6)];
   const g=new THREE.GridHelper(30,30,0x1f3a5f,0x0a1628); g.material.opacity=0.4; g.material.transparent=true; add(g);
-  const group=new THREE.Group(); add(group); animatables.push({obj:group,kind:'spin',speed:0.15+R()*0.3});
+  const group=new THREE.Group(); group.scale.setScalar(scaleMul); add(group); animatables.push({obj:group,kind:'spin',speed:0.15+R()*0.3});
 
   if(type==='dna'){
     for(let s=0;s<2;s++){
@@ -278,7 +279,7 @@ function init3D(){
   const bloom=new UnrealBloomPass(new THREE.Vector2(viewer.clientWidth,viewer.clientHeight),0.9,0.4,0.2); window._bloom=bloom; composer.addPass(bloom);
   const animate=()=>{
     animId=requestAnimationFrame(animate);
-    const dt=clock.getDelta(); const t=clock.getElapsedTime();
+    const dt=clock.getDelta()*speedMul; const t=clock.getElapsedTime();
     animatables.forEach(a=>{
       if(a.kind==='spin') a.obj.rotation.y += (a.speed||0.2)*dt*(autoRot?3:1);
       if(a.kind==='pulse') a.obj.scale.setScalar(1+Math.sin(t*2)*0.06);
@@ -324,6 +325,11 @@ document.getElementById('search').addEventListener('input',e=>buildCatalog(e.tar
 document.getElementById('reset').onclick=resetCam;
 document.getElementById('auto').onclick=()=>{autoRot=!autoRot;};
 document.getElementById('bloom').onclick=()=>{if(window._bloom){window._bloom.enabled=!window._bloom.enabled;}};
+document.getElementById('speed').oninput=e=>{speedMul=parseFloat(e.target.value);};
+document.getElementById('bloomstr').oninput=e=>{if(window._bloom)window._bloom.strength=parseFloat(e.target.value);};
+document.getElementById('scale').oninput=e=>{scaleMul=parseFloat(e.target.value); if(currentMeshes[1]) currentMeshes[1].scale.setScalar(scaleMul);};
+document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement) viewer.requestFullscreen(); else document.exitFullscreen();};
+document.getElementById('fav').onclick=()=>{ if(!activeDisc) return; const favs=JSON.parse(localStorage.getItem('biolab_favs')||'[]'); if(!favs.includes(activeDisc.slug)) favs.push(activeDisc.slug); localStorage.setItem('biolab_favs',JSON.stringify(favs)); alert('Favoritado: '+activeDisc.disciplina);};
 
 init3D();
 buildCatalog();
